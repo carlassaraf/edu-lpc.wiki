@@ -23,7 +23,6 @@ Para poder trabajar con EDU LPC, se necesita crear un proyecto nuevo en MCUXpres
 - _fsl_power_
 - _fsl_reset_
 - _fsl_sctimer_
-- _fsl_spi_
 - _fsl_swm_
 - _fsl_swm_connecions_
 - _fsl_syscon_
@@ -32,6 +31,7 @@ Para poder trabajar con EDU LPC, se necesita crear un proyecto nuevo en MCUXpres
 
 A la fecha actual, EDU LPC no hace uso de:
 
+- _fsl_spi_
 - _fsl_capt_
 - _fsl_dma_
 - _fsl_iap_
@@ -42,27 +42,32 @@ A la fecha actual, EDU LPC no hace uso de:
 Estas se encuentran en el repositorio bajo el directorio [libs](https://github.com/carlassaraf/edu-lpc/tree/master/libs). Estas deben incluirse en el directorio `source` del proyecto que se haya creado. Una vez hecho eso, solo queda incluir en nuestro programa principal lo siguiente:
 
 ```cpp
-
+/* EDU LPC include file */
 #include "EDU_LPC.h"
-#include "init.h"
+/* User include files */
 
+
+/* Main program */
 int main(void) {
+    /* EDU LPC object initialization */
+	EDU_LPC lpc;
+    /* Other user variables */
 
-    init();
-
+    /* Forever loop */
     while(1) {
-
-        com_handler();
+        /* Communication handler */
+    	lpc.handler();
+        /* User code */
 
     }
-
+    /* End program */
     return 0;
 }
 
 ```
 
-Los dos `include` se aseguran de incluir todas las bibliotecas asociadas e inicializa algunos objetos de uso común.
+El `include` se asegura de incluir todas las bibliotecas asociadas y, especialmente, la clase `EDU_LPC`.
 
-La función `init()` se encarga de inicializar algunos periféricos que van a ser utilizados por la plataforma como el USART1 los I2C.
+La llamada al contructor del `EDU_LPC` crea una instancia de la clase e inicializa los periféricos asociados. 
 
-Luego, `com_handler()` se encarga de interpretar y ejecutar lo que llegue por parte de la interfaz.
+Luego, la llamada al método `handler()` se encarga de interpretar y ejecutar lo que llegue por parte de la interfaz.
